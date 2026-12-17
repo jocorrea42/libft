@@ -21,7 +21,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 
 	if (!s)
 		return (NULL);
-	if ((unsigned int)ft_strlen(s) < start)
+	if (ft_strlen(s) < start)
 		return (ft_strdup(""));
 	size = ft_strlen(s + start);
 	if (size < len)

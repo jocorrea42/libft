@@ -23,7 +23,8 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	while (tmp)
 	{
 		item = tmp->next;
-		del(tmp->content);
+		if (del)
+			del(tmp->content);
 		free(tmp);
 		tmp = item;
 	}

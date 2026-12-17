@@ -12,7 +12,6 @@
 
 #include "libft.h"
 #include <stdlib.h>
-#include <stdio.h>
 
 static int	ft_count_word(char const *s, char c)
 {
@@ -55,19 +54,13 @@ static void	ft_str_free(char **strs, int j)
 	free(strs);
 }
 
-char	**ft_split(char const *s, char c)
+static char	**ft_fill_split(char const *s, char c, char **strs, int word)
 {
-	int		i;
-	int		word;
-	char	**strs;
-	int		j;
+	int	i;
+	int	j;
 
 	i = 0;
 	j = -1;
-	word = ft_count_word(s, c);
-	strs = (char **)malloc((word + 1) * sizeof(char *));
-	if (!(strs))
-		return (NULL);
 	while (++j < word)
 	{
 		while (s[i] == c)
@@ -82,4 +75,18 @@ char	**ft_split(char const *s, char c)
 	}
 	strs[j] = 0;
 	return (strs);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	int		word;
+	char	**strs;
+
+	if (!s)
+		return (NULL);
+	word = ft_count_word(s, c);
+	strs = (char **)malloc((word + 1) * sizeof(char *));
+	if (!(strs))
+		return (NULL);
+	return (ft_fill_split(s, c, strs, word));
 }

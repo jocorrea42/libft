@@ -12,14 +12,14 @@
 
 #include "libft.h"
 
-t_list	*ft_lstnew(void const *content)
+t_list	*ft_lstnew(void *content)
 {
 	t_list	*linkedlist;
 
 	linkedlist = (t_list *)malloc(sizeof(t_list));
 	if (!linkedlist)
 		return (NULL);
-	linkedlist->content = (void *)content;
+	linkedlist->content = content;
 	linkedlist->next = NULL;
 	return (linkedlist);
 }

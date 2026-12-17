@@ -39,7 +39,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 
 	new_list = NULL;
 	tmp = new_list;
-	while (lst)
+	while (lst && f && del)
 	{
 		content = f(lst->content);
 		if (!content)
@@ -51,7 +51,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 		{
 			if (tmp && !tmp->next)
 				ft_lstclear(&new_list, del);
-			free (content);
+			del(content);
 			return (NULL);
 		}
 		lst = lst->next;

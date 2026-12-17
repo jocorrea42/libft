@@ -15,7 +15,7 @@
 int	ft_strncmp(const char *str, const char *str2, size_t c)
 {
 	size_t			i;
-	unsigned int	diff;
+	int				diff;
 
 	diff = 0;
 	i = 0;

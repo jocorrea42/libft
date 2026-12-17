@@ -20,7 +20,6 @@
 # include "libft.h"
 
 char	*get_next_line(int fd);
-//void	*ft_calloc(size_t count, size_t size);
 char	*fill_line_buffer(int fd, char *buffer);
 char	*ft_strchr_g(const char *s, int c);
 char	*ft_strjoin_g(char *buffer, char *tail, ssize_t size);

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <limits.h>
 
 int	ft_atoi(const char *str)
 {
@@ -31,9 +32,9 @@ int	ft_atoi(const char *str)
 	}
 	while (str[i] && ft_isdigit(str[i]))
 	{
-		if (res > __LONG_LONG_MAX__ && sig == 1)
+		if (res > LLONG_MAX && sig == 1)
 			return (0);
-		if (res > __LONG_LONG_MAX__ && sig == -1)
+		if (res > LLONG_MAX && sig == -1)
 			return (-1);
 		res = (str[i] - '0') + (res * 10);
 		i++;

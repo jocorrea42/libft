@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdint.h>
 
 void	*ft_memmove(void *dst, const void *str, size_t n)
 {
@@ -19,7 +20,7 @@ void	*ft_memmove(void *dst, const void *str, size_t n)
 
 	if (dst == NULL && str == NULL)
 		return (NULL);
-	if (dst < str)
+	if ((uintptr_t)dst < (uintptr_t)str)
 		return (ft_memcpy(dst, str, n));
 	p_dest = (unsigned char *) dst;
 	p_str = (unsigned const char *) str;
